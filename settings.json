@@ -1,0 +1,54 @@
+{
+  "lastChangelogVersion": "0.74.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.4",
+  "defaultThinkingLevel": "low",
+  "hideThinkingBlock": false,
+  "enableSkillCommands": true,
+  "theme": "flexoki-dark",
+  "bashPermissions": {
+    "banned": [
+      {
+        "pattern": "cat",
+        "reason": "Prefer the read tool over cat — it supports pagination via offset and limit parameters."
+      },
+      {
+        "pattern": [
+          "sed",
+          "-n"
+        ],
+        "reason": "Prefer the read tool over sed -n for reading parts of a file — use the offset and limit parameters to target specific line ranges."
+      },
+      {
+        "pattern": [
+          "sed",
+          "-i"
+        ],
+        "reason": "Prefer the edit tool over sed -i for in-place text replacements — use edits[].oldText and edits[].newText to make precise changes."
+      },
+      {
+        "pattern": "find",
+        "reason": "Prefer the find tool over the find command — it respects .gitignore and returns results faster."
+      },
+      [
+        "git",
+        "push"
+      ]
+    ]
+  },
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "branchSummary": {
+    "skipPrompt": true
+  },
+  "packages": [
+    "git:github.com/obra/superpowers"
+  ],
+  "enabledModels": [
+    "openai-codex/gpt-5.5",
+    "openai-codex/gpt-5.4",
+    "openai-codex/gpt-5.3-codex",
+    "openai-codex/gpt-5.4-mini"
+  ]
+}
