@@ -1,0 +1,6 @@
+{
+  "tui.editor.deleteWordBackward": [
+    "ctrl+w",
+    "ctrl+backspace"
+  ]
+}

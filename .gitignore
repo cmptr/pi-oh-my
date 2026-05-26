@@ -3,4 +3,5 @@ node_modules/
 git/
 sessions/
 auth.json
-
+npm/
+**/*.lock.json

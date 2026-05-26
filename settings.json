@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "0.74.0",
+  "lastChangelogVersion": "0.75.5",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.4",
+  "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "low",
   "hideThinkingBlock": false,
   "enableSkillCommands": true,
@@ -43,12 +43,18 @@
     "skipPrompt": true
   },
   "packages": [
-    "git:github.com/obra/superpowers"
+    "git:github.com/obra/superpowers",
+    "../../Code/pi-telegram",
+    "npm:pi-lens",
+    "npm:@tintinweb/pi-subagents",
+    "npm:pi-web-access",
+    "npm:@juicesharp/rpiv-todo"
   ],
   "enabledModels": [
     "openai-codex/gpt-5.5",
     "openai-codex/gpt-5.4",
     "openai-codex/gpt-5.3-codex",
     "openai-codex/gpt-5.4-mini"
-  ]
+  ],
+  "collapseChangelog": true
 }
