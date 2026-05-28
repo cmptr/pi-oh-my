@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "0.75.5",
+  "lastChangelogVersion": "0.76.0",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "low",
@@ -44,11 +44,12 @@
   },
   "packages": [
     "git:github.com/obra/superpowers",
-    "../../Code/pi-telegram",
+    "../../Code/pi-chat-bridge",
     "npm:pi-lens",
     "npm:@tintinweb/pi-subagents",
     "npm:pi-web-access",
-    "npm:@juicesharp/rpiv-todo"
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-mcporter"
   ],
   "enabledModels": [
     "openai-codex/gpt-5.5",
