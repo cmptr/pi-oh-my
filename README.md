@@ -1,6 +1,6 @@
 # pi-oh-my
 
-A trusted-friends pi setup. This repo is a distributable source tree, not the live agent directory.
+My personal pi setup. This repo is a distributable source tree, not the live agent directory.
 
 ## Layout
 
@@ -15,6 +15,8 @@ A trusted-friends pi setup. This repo is a distributable source tree, not the li
 - Agents in `agent/agents/`
 - Prompt templates in `agent/prompts/`
 - Skills in `agent/skills/`
+  - repo-owned skills live here as normal directories
+  - shared skills are symlinks to `~/.agents/skills` to avoid duplicate pi skill warnings
 - Theme files in `agent/themes/`
 - Bash permission preferences in `agent/settings.json`
 - agentmemory pi extension in `agent/extensions/agentmemory/`
@@ -26,13 +28,29 @@ A trusted-friends pi setup. This repo is a distributable source tree, not the li
   - `npm:@juicesharp/rpiv-todo`
   - `npm:pi-mcporter`
 
+## Shared skills
+
+Pi loads skills from both `~/.pi/agent/skills` and `~/.agents/skills`. If the same skill exists as a real directory in both places, pi will report a skill conflict and keeps the `~/.pi/agent` copy.
+
+To avoid stale duplicate copies, this repo keeps these shared skills as symlinks to `~/.agents/skills`:
+
+- `agents-sdk`
+- `cloudflare`
+- `cloudflare-email-service`
+- `durable-objects`
+- `sandbox-sdk`
+- `web-perf`
+- `workers-best-practices`
+- `wrangler`
+
+Install or sync those shared skills into `~/.agents/skills` before using this setup. Repo-owned skills, such as `fetching-maven-sources`, remain vendored directly in `agent/skills`.
+
 ## What this does not include
 
 - `auth.json`
 - Session history
 - API keys or provider credentials
 - A default provider or model
-- Private local packages such as `../../Code/pi-chat-bridge`
 
 ## Requirements
 
@@ -96,14 +114,3 @@ git pull --ff-only
 npm --prefix agent install
 pi update
 ```
-
-## Notes for maintainers
-
-Keep personal runtime files out of git. Before pushing, check:
-
-```bash
-git status --short
-rg 'defaultProvider|defaultModel|enabledModels|\.\./\.\./Code/pi-chat-bridge|auth.json' .
-```
-
-Provider and model defaults are intentionally omitted so each user can choose their own setup.
