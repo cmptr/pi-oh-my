@@ -1,0 +1,14 @@
+[Unit]
+Description=agentmemory local memory server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/run-agentmemory.sh
+Restart=on-failure
+RestartSec=5
+Environment=AGENTMEMORY_URL=http://localhost:3111
+
+[Install]
+WantedBy=default.target

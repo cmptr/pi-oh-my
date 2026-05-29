@@ -1,14 +1,23 @@
 # pi-oh-my
 
-A trusted-friends pi agent setup. This repo is meant to live directly at `~/.pi/agent`.
+A trusted-friends pi setup. This repo is a distributable source tree, not the live agent directory.
+
+## Layout
+
+- `agent/` — files installed into `~/.pi/agent`
+- `agent/extensions/agentmemory/` — pi extension for cross-session memory
+- `misc/agentmemory/` — helper assets for running the local agentmemory server
+- `scripts/install.sh` — links `agent/*` into `~/.pi/agent`
+- `scripts/update.sh` — updates this repo, npm dependencies, and pi packages
 
 ## What this includes
 
-- Agents in `agents/`
-- Prompt templates in `prompts/`
-- Skills in `skills/`
-- Theme files in `themes/`
-- Bash permission preferences in `settings.json`
+- Agents in `agent/agents/`
+- Prompt templates in `agent/prompts/`
+- Skills in `agent/skills/`
+- Theme files in `agent/themes/`
+- Bash permission preferences in `agent/settings.json`
+- agentmemory pi extension in `agent/extensions/agentmemory/`
 - Public pi packages:
   - `git:github.com/obra/superpowers`
   - `npm:pi-lens`
@@ -33,24 +42,26 @@ A trusted-friends pi agent setup. This repo is meant to live directly at `~/.pi/
 
 ## Install
 
-If you already have a `~/.pi/agent`, back it up first:
+Clone this repo somewhere outside `~/.pi/agent`:
 
 ```bash
-mv ~/.pi/agent ~/.pi/agent.backup.$(date +%Y%m%d-%H%M%S)
+git clone git@github.com:cmptr/pi-oh-my.git ~/Code/pi-oh-my
+cd ~/Code/pi-oh-my
 ```
 
-Clone this repo directly into pi's agent directory:
+Install the agent config into `~/.pi/agent`:
 
 ```bash
-git clone git@github.com:cmptr/pi-oh-my.git ~/.pi/agent
-cd ~/.pi/agent
+./scripts/install.sh
 ```
 
-Install local npm dependencies used by helper tooling:
+Start the agentmemory server in another terminal:
 
 ```bash
-npm install
+npx -y @agentmemory/agentmemory
 ```
+
+Or install the user systemd assets from `misc/agentmemory/README.md`.
 
 Start pi:
 
@@ -60,23 +71,29 @@ pi
 
 Then authenticate with `/login` or configure API keys, and choose your preferred model in pi.
 
+Inside pi, check memory health:
+
+```text
+/agentmemory-status
+```
+
 ## Update
 
-From `~/.pi/agent`:
+From the repo:
 
 ```bash
 ./scripts/update.sh
 ```
 
-This runs `git pull --ff-only`, refreshes local npm dependencies, and runs `pi update`. `pi update` updates pi packages, including `git:github.com/obra/superpowers`.
+This runs `git pull --ff-only`, refreshes local npm dependencies if needed, and runs `pi update`. `pi update` updates pi packages, including `git:github.com/obra/superpowers`.
+
+If agentmemory changed, restart its server process or user service.
 
 ## Manual update
 
-If you do not want to use the helper script:
-
 ```bash
 git pull --ff-only
-npm install
+npm --prefix agent install
 pi update
 ```
 

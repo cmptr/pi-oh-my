@@ -6,7 +6,9 @@ git/
 tmp/
 backups/
 chat-bridge
-extensions/
+
+# Local/discovered extensions not intentionally vendored
+/extensions/
 
 # Dependencies and generated package installs
 node_modules/

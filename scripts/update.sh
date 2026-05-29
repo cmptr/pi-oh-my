@@ -6,7 +6,12 @@ repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_dir}"
 
 git pull --ff-only
-npm install
+
+if [[ -f "agent/package.json" ]]; then
+  npm --prefix agent install
+fi
+
 pi update
 
 echo "Updated repo and pi packages. pi update also updates git:github.com/obra/superpowers."
+echo "If agentmemory changed, restart its service or process."
