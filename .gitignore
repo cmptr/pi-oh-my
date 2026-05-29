@@ -1,7 +1,16 @@
-AGENTS.md
-node_modules/
-git/
-sessions/
+# Local pi runtime state
 auth.json
+sessions/
+git/
+tmp/
+chat-bridge
+extensions/
+
+# Dependencies and generated package installs
+node_modules/
 npm/
-**/*.lock.json
+**/node_modules/
+
+# Logs and transient files
+*.log
+.DS_Store

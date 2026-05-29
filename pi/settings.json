@@ -1,0 +1,52 @@
+{
+  "lastChangelogVersion": "0.76.0",
+  "defaultThinkingLevel": "low",
+  "hideThinkingBlock": false,
+  "enableSkillCommands": true,
+  "theme": "flexoki-dark",
+  "bashPermissions": {
+    "banned": [
+      {
+        "pattern": "cat",
+        "reason": "Prefer the read tool over cat — it supports pagination via offset and limit parameters."
+      },
+      {
+        "pattern": [
+          "sed",
+          "-n"
+        ],
+        "reason": "Prefer the read tool over sed -n for reading parts of a file — use the offset and limit parameters to target specific line ranges."
+      },
+      {
+        "pattern": [
+          "sed",
+          "-i"
+        ],
+        "reason": "Prefer the edit tool over sed -i for in-place text replacements — use edits[].oldText and edits[].newText to make precise changes."
+      },
+      {
+        "pattern": "find",
+        "reason": "Prefer the find tool over the find command — it respects .gitignore and returns results faster."
+      },
+      [
+        "git",
+        "push"
+      ]
+    ]
+  },
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "branchSummary": {
+    "skipPrompt": true
+  },
+  "packages": [
+    "git:github.com/obra/superpowers",
+    "npm:pi-lens",
+    "npm:@tintinweb/pi-subagents",
+    "npm:pi-web-access",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-mcporter"
+  ],
+  "collapseChangelog": true
+}
