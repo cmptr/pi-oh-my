@@ -6,11 +6,7 @@ repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_dir}"
 
 git pull --ff-only
-
-if [[ -f "pi/package.json" ]]; then
-  npm --prefix pi install
-fi
-
+npm install
 pi update
 
 echo "Updated repo and pi packages. pi update also updates git:github.com/obra/superpowers."

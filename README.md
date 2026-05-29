@@ -1,14 +1,14 @@
 # pi-oh-my
 
-A trusted-friends pi agent setup. This repo stores a shareable `~/.pi/agent` configuration, inspired by <https://git.msfjarvis.dev/msfjarvis/my-pi>.
+A trusted-friends pi agent setup. This repo is meant to live directly at `~/.pi/agent`.
 
 ## What this includes
 
-- Agents in `pi/agents/`
-- Prompt templates in `pi/prompts/`
-- Skills in `pi/skills/`
-- Theme files in `pi/themes/`
-- Bash permission preferences in `pi/settings.json`
+- Agents in `agents/`
+- Prompt templates in `prompts/`
+- Skills in `skills/`
+- Theme files in `themes/`
+- Bash permission preferences in `settings.json`
 - Public pi packages:
   - `git:github.com/obra/superpowers`
   - `npm:pi-lens`
@@ -33,20 +33,24 @@ A trusted-friends pi agent setup. This repo stores a shareable `~/.pi/agent` con
 
 ## Install
 
-Clone the repo:
+If you already have a `~/.pi/agent`, back it up first:
 
 ```bash
-git clone git@github.com:cmptr/pi-oh-my.git
-cd pi-oh-my
+mv ~/.pi/agent ~/.pi/agent.backup.$(date +%Y%m%d-%H%M%S)
 ```
 
-Install the setup into `~/.pi/agent`:
+Clone this repo directly into pi's agent directory:
 
 ```bash
-./scripts/install.sh
+git clone git@github.com:cmptr/pi-oh-my.git ~/.pi/agent
+cd ~/.pi/agent
 ```
 
-The installer symlinks files from `pi/` into `~/.pi/agent`. If files already exist, it moves them into a timestamped backup directory under `~/.pi/agent/backups/`.
+Install local npm dependencies used by helper tooling:
+
+```bash
+npm install
+```
 
 Start pi:
 
@@ -58,13 +62,13 @@ Then authenticate with `/login` or configure API keys, and choose your preferred
 
 ## Update
 
-From the repo:
+From `~/.pi/agent`:
 
 ```bash
 ./scripts/update.sh
 ```
 
-This runs `git pull --ff-only`, refreshes local npm dependencies if needed, and runs `pi update`. `pi update` updates pi packages, including `git:github.com/obra/superpowers`.
+This runs `git pull --ff-only`, refreshes local npm dependencies, and runs `pi update`. `pi update` updates pi packages, including `git:github.com/obra/superpowers`.
 
 ## Manual update
 
@@ -72,6 +76,7 @@ If you do not want to use the helper script:
 
 ```bash
 git pull --ff-only
+npm install
 pi update
 ```
 

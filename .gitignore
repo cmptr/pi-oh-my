@@ -8,18 +8,6 @@ backups/
 chat-bridge
 extensions/
 
-# Installer-created live symlinks
-/agents
-/prompts
-/skills
-/themes
-/settings.json
-/sandbox.json
-/mcporter.json
-/keybindings.json
-/package.json
-/package-lock.json
-
 # Dependencies and generated package installs
 node_modules/
 npm/
