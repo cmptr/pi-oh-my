@@ -46,7 +46,8 @@
     "npm:@tintinweb/pi-subagents",
     "npm:pi-web-access",
     "npm:@juicesharp/rpiv-todo",
-    "npm:pi-mcporter"
+    "npm:pi-mcporter",
+    "git:git@github.com:cmptr/pi-chat-bridge"
   ],
   "collapseChangelog": true
 }

@@ -32,7 +32,9 @@ Install the runner and service manually:
 
 ```bash
 mkdir -p ~/.local/bin ~/.config/systemd/user
+mkdir -p ~/.agentmemory
 cp misc/agentmemory/run-agentmemory.sh ~/.local/bin/run-agentmemory.sh
+cp misc/agentmemory/iii-config.yaml ~/.agentmemory/iii-config.yaml
 cp misc/agentmemory/agentmemory.service ~/.config/systemd/user/agentmemory.service
 systemctl --user daemon-reload
 systemctl --user enable --now agentmemory.service
@@ -44,6 +46,10 @@ Check status:
 systemctl --user status agentmemory.service
 journalctl --user -u agentmemory.service -f
 ```
+
+## Network binding
+
+The bundled `iii-config.yaml` binds the REST API and stream worker to `0.0.0.0` so other machines on the network can reach port 3111/3112. Keep `AGENTMEMORY_URL` pointed at `http://localhost:3111` for local pi clients unless they need to use a LAN hostname.
 
 ## NixOS/Home Manager
 
