@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "0.77.0",
+  "lastChangelogVersion": "0.79.1",
   "defaultThinkingLevel": "low",
   "hideThinkingBlock": false,
   "enableSkillCommands": true,
@@ -47,7 +47,12 @@
     "npm:pi-web-access",
     "npm:@juicesharp/rpiv-todo",
     "npm:pi-mcporter",
-    "git:git@github.com:cmptr/pi-chat-bridge"
+    "git:git@github.com:cmptr/pi-chat-bridge",
+    "npm:pi-autoresearch",
+    "npm:pi-mcp-adapter",
+    "git:github.com/mvanhorn/last30days-skill"
   ],
-  "collapseChangelog": true
+  "collapseChangelog": true,
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.5"
 }
