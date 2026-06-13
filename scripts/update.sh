@@ -14,4 +14,4 @@ fi
 pi update
 
 echo "Updated repo and pi packages. pi update also updates git:github.com/obra/superpowers."
-echo "If agentmemory changed, restart its service or process."
+echo "If the Brain memory extension changed, restart pi or run /reload."

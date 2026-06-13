@@ -66,5 +66,5 @@ if [[ -d "${backup_dir}" ]]; then
 fi
 
 echo "Installed pi agent config into ${target_dir}"
-echo "Agentmemory extension installed under ${target_dir}/extensions/agentmemory"
-echo "Start agentmemory with: npx -y @agentmemory/agentmemory"
+echo "Brain memory extension is expected at ${target_dir}/extensions/pi-obsidian-brain"
+echo "Configure it with ~/Code/pi-obsidian-brain/config.json, then run /brain status inside pi."

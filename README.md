@@ -5,8 +5,7 @@ My personal pi setup. This repo is a distributable source tree, not the live age
 ## Layout
 
 - `agent/` — files installed into `~/.pi/agent`
-- `agent/extensions/agentmemory/` — pi extension for cross-session memory
-- `misc/agentmemory/` — helper assets for running the local agentmemory server
+- `agent/extensions/pi-obsidian-brain` — symlink to the Brain-backed pi memory extension
 - `scripts/install.sh` — links `agent/*` into `~/.pi/agent`
 - `scripts/update.sh` — updates this repo, npm dependencies, and pi packages
 
@@ -19,7 +18,7 @@ My personal pi setup. This repo is a distributable source tree, not the live age
   - shared skills are symlinks to `~/.agents/skills` to avoid duplicate pi skill warnings
 - Theme files in `agent/themes/`
 - Bash permission preferences in `agent/settings.json`
-- agentmemory pi extension in `agent/extensions/agentmemory/`
+- Brain-backed memory extension symlink in `agent/extensions/pi-obsidian-brain`
 - Public pi packages:
   - `git:github.com/obra/superpowers`
   - `npm:pi-lens`
@@ -73,15 +72,7 @@ Install the agent config into `~/.pi/agent`:
 ./scripts/install.sh
 ```
 
-Start the agentmemory server in another terminal:
-
-```bash
-npx -y @agentmemory/agentmemory
-```
-
-Or install the user systemd assets from `misc/agentmemory/README.md`.
-
-Start pi:
+Configure the Brain-backed memory extension in `~/Code/pi-obsidian-brain/config.json`, then start pi:
 
 ```bash
 pi
@@ -89,10 +80,10 @@ pi
 
 Then authenticate with `/login` or configure API keys, and choose your preferred model in pi.
 
-Inside pi, check memory health:
+Inside pi, check Brain memory health:
 
 ```text
-/agentmemory-status
+/brain status
 ```
 
 ## Update
@@ -105,7 +96,7 @@ From the repo:
 
 This runs `git pull --ff-only`, refreshes local npm dependencies if needed, and runs `pi update`. `pi update` updates pi packages, including `git:github.com/obra/superpowers`.
 
-If agentmemory changed, restart its server process or user service.
+If the Brain memory extension changed, restart pi or run `/reload`.
 
 ## Manual update
 
