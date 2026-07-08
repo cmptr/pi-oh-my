@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "0.79.1",
+  "lastChangelogVersion": "0.80.3",
   "defaultThinkingLevel": "low",
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "enableSkillCommands": true,
   "theme": "flexoki-dark",
   "bashPermissions": {
@@ -42,17 +42,23 @@
   },
   "packages": [
     "git:github.com/obra/superpowers",
-    "npm:pi-lens",
     "npm:@tintinweb/pi-subagents",
     "npm:pi-web-access",
     "npm:@juicesharp/rpiv-todo",
     "npm:pi-mcporter",
-    "git:git@github.com:cmptr/pi-chat-bridge",
     "npm:pi-autoresearch",
     "npm:pi-mcp-adapter",
-    "git:github.com/mvanhorn/last30days-skill"
+    "git:github.com/mvanhorn/last30days-skill",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "git:github.com/htdt/godogen",
+    "npm:@amaster.ai/pi-image-gen",
+    "npm:pi-interactive-shell",
+    "git:github.com/pubthis/skill",
+    "git:git@github.com:cmptr/pi-chat-bridge",
+    "npm:pi-lens"
   ],
   "collapseChangelog": true,
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5"
 }
+
